@@ -262,7 +262,7 @@ theorem integral_norm_sum_mul_addChar_sq {G : Type*} [AddCommGroup G] [Measurabl
   have hchar (ψ χ : AddChar G Circle) (x : G) :
       c χ * χ x * conj (c ψ * ψ x) = c χ * conj (c ψ) * ((χ / ψ : AddChar G Circle) x : ℂ) := by
     simpa only [Finset.prod_singleton] using
-      prod_mul_addChar_mul_prod_conj {χ} {ψ} c (fun φ ↦ φ) x
+      Finset.prod_mul_addChar_mul_prod_conj {χ} {ψ} c (fun φ ↦ φ) x
   have hmem (ψ) (hψ : ψ ∈ s) : MemLp (fun x ↦ c ψ * ψ x) 2 μ :=
     .of_bound ((hs ψ hψ).const_mul _) ‖c ψ‖ (.of_forall fun x ↦ by simp)
   rw [integral_norm_sum_sq_of_pairwise_integral_inner_eq_zero

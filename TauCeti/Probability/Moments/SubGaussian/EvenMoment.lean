@@ -115,8 +115,8 @@ theorem integral_norm_pow_two_mul_le (h : IsSubgaussianVector x c μ) (m : ℕ) 
         simp_rw [pow_mul, ← b.sum_sq_inner_right]
     _ ≤ (exp 1 * m) ^ m * (∑ _i : Fin (finrank ℝ E), (c : ℝ)) ^ m :=
         integral_sum_sq_pow_le hm (fun _ ↦ c.coe_nonneg)
-          (fun i ↦ (MemLp.integrable_norm_pow (p := 2 * m) ((hb i).memLp (2 * m : ℕ))
-            (by omega)).congr (.of_forall fun ω ↦ (even_two_mul m).pow_abs _))
+          (fun i ↦ integrable_pow_of_integrable_exp_mul one_ne_zero ((hb i).integrable_exp_mul 1)
+            ((hb i).integrable_exp_mul (-1)) (2 * m))
           (fun i ↦ by simpa [mul_pow] using (hb i).integral_pow_two_mul_le m)
     _ = (finrank ℝ E * exp 1 * m * c) ^ m := by
         rw [← mul_pow, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]

@@ -17,7 +17,7 @@ characters and of conjugates of such multiples is a scalar multiple of a single 
 
 ## Main results
 
-* `TauCeti.prod_mul_addChar_mul_prod_conj`: the product of the terms `d i * ψ i x` over `u` and of
+* `Finset.prod_mul_addChar_mul_prod_conj`: the product of the terms `d i * ψ i x` over `u` and of
   their conjugates over `v` is a multiple of `((∏ i ∈ u, ψ i) / ∏ i ∈ v, ψ i) x`.
 -/
 
@@ -25,7 +25,7 @@ public section
 
 open scoped ComplexConjugate
 
-namespace TauCeti
+namespace Finset
 
 /-- A product over `u` of the terms `d i * ψ i x` and over `v` of their conjugates is a multiple of
 the value at `x` of the character `(∏ i ∈ u, ψ i) / ∏ i ∈ v, ψ i`. -/
@@ -36,7 +36,7 @@ theorem prod_mul_addChar_mul_prod_conj {G ι : Type*} [AddCommGroup G] (u v : Fi
         (((∏ i ∈ u, ψ i) / ∏ i ∈ v, ψ i : AddChar G Circle) x : ℂ) := by
   rw [AddChar.div_apply', div_eq_mul_inv]
   simp only [Circle.coe_mul, Circle.coe_inv_eq_conj, prod_apply, Circle.coe_prod, map_prod,
-    map_mul, Finset.prod_mul_distrib]
+    map_mul, prod_mul_distrib]
   ring
 
-end TauCeti
+end Finset

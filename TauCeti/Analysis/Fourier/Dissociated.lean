@@ -67,7 +67,7 @@ private theorem integral_prod_mul_prod_conj_eq_zero [DecidableEq (AddChar G Circ
   have hne : ∏ ψ ∈ u, ψ ≠ ∏ ψ ∈ t \ u, ψ := fun h ↦
     sdiff_ne_right.2 (.inl ht₀.ne_empty)
       (hΔ (coe_subset.2 (hu.trans ht)) (coe_subset.2 (sdiff_subset.trans ht)) h).symm
-  simp_rw [TauCeti.prod_mul_addChar_mul_prod_conj _ _ d (fun ψ ↦ ψ), integral_const_mul]
+  simp_rw [prod_mul_addChar_mul_prod_conj _ _ d (fun ψ ↦ ψ), integral_const_mul]
   rw [AddChar.integral_eq_ite, ite_eq_right (div_eq_one.not.2 hne), mul_zero]
 
 /-- **Riesz products over dissociated characters.** If `Δ` is a finite dissociated set of almost
@@ -134,15 +134,9 @@ theorem integral_exp_re_sum_mul_le (hΔ : MulDissociated (Δ : Set (AddChar G Ci
     rw [Complex.re_sum, Real.exp_sum]
     exact prod_le_prod₀ (fun _ _ ↦ (Real.exp_pos _).le) fun ψ _ ↦ hfac ψ x
   have hint : Integrable (fun x ↦ ∏ ψ ∈ Δ, (Real.cosh ‖c ψ‖ + (d ψ * ψ x).re)) μ := by
-    refine .of_bound (Finset.aestronglyMeasurable_fun_prod _ fun ψ hψ ↦
-      aestronglyMeasurable_const.add (Complex.continuous_re.comp_aestronglyMeasurable
-        ((hmeas ψ hψ).const_mul _))) (∏ ψ ∈ Δ, (Real.cosh ‖c ψ‖ + ‖d ψ‖))
-      (.of_forall fun x ↦ ?_)
-    rw [norm_prod]
-    refine prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun ψ _ ↦ (norm_add_le _ _).trans ?_
-    rw [Real.norm_of_nonneg (Real.cosh_pos _).le]
-    gcongr
-    exact (Complex.abs_re_le_norm _).trans (by simp)
+    refine .of_integral_ne_zero ?_
+    rw [hΔ.integral_prod_add_re_mul hmeas]
+    exact (prod_pos fun _ _ ↦ Real.cosh_pos _).ne'
   calc ∫ x, Real.exp (∑ ψ ∈ Δ, c ψ * ψ x).re ∂μ
       ≤ ∫ x, ∏ ψ ∈ Δ, (Real.cosh ‖c ψ‖ + (d ψ * ψ x).re) ∂μ :=
         integral_mono_of_nonneg (.of_forall fun _ ↦ (Real.exp_pos _).le) hint (.of_forall hprod)
